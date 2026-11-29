@@ -1,0 +1,5 @@
+<resources>
+    <string name="zerobugs_trigger_shake">Agite o celular para enviar comentários</string>
+    <string name="zerobugs_trigger_off">Desative para desabilitar</string>
+    <string name="zerobugs_trigger_screenshot">Faça uma captura de tela para enviar comentários</string>
+</resources>

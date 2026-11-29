@@ -1,0 +1,5 @@
+<resources>
+    <string name="zerobugs_trigger_shake">Schüttle dein Handy, um Feedback zu senden</string>
+    <string name="zerobugs_trigger_off">Zum Deaktivieren ausschalten</string>
+    <string name="zerobugs_trigger_screenshot">Mach einen Screenshot, um Feedback zu senden</string>
+</resources>

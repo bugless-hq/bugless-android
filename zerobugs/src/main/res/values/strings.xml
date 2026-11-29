@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- The pre-existing report form uses English fallback strings. Trigger copy is translated separately. -->
+    <string name="zerobugs_choose_type">Send feedback about %1$s</string>
+    <string name="zerobugs_issue">Report an issue</string>
+    <string name="zerobugs_feature">Suggest a feature</string>
+    <string name="zerobugs_question">Ask a question</string>
+    <string name="zerobugs_close">Close</string>
+    <string name="zerobugs_send">Send</string>
+    <string name="zerobugs_email">Email address</string>
+    <string name="zerobugs_email_hint">Email address (optional)</string>
+    <string name="zerobugs_description">Description</string>
+    <string name="zerobugs_issue_hint">Briefly explain the issue or what is not working.</string>
+    <string name="zerobugs_feature_hint">Briefly describe a feature you would like to see in the app.</string>
+    <string name="zerobugs_question_hint">Ask your question here.</string>
+    <string name="zerobugs_screenshot">Screenshot preview</string>
+    <string name="zerobugs_add_screenshot">Add screenshot</string>
+    <string name="zerobugs_remove_screenshot">Remove screenshot</string>
+    <string name="zerobugs_screenshot_error">Could not open the screenshot. Choose another image.</string>
+    <string name="zerobugs_sending">Sending report…</string>
+    <string name="zerobugs_success">Report submitted</string>
+    <string name="zerobugs_success_note">Thanks for your report. We’ll stay in touch.</string>
+    <string name="zerobugs_understood">Understood</string>
+    <string name="zerobugs_error">Couldn’t send the report</string>
+    <string name="zerobugs_send_error">Could not submit the report.</string>
+    <string name="zerobugs_ok">OK</string>
+</resources>

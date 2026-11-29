@@ -1,0 +1,5 @@
+<resources>
+    <string name="zerobugs_trigger_shake">휴대전화를 흔들어 의견 보내기</string>
+    <string name="zerobugs_trigger_off">끄면 비활성화됩니다</string>
+    <string name="zerobugs_trigger_screenshot">스크린샷을 찍어 의견 보내기</string>
+</resources>
