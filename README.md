@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/bugless-lockup-white.svg">
+    <img src=".github/assets/bugless-lockup-black.svg" alt="Bugless" width="240">
+  </picture>
+</p>
+
 # Bugless Android SDK
 
 Add in-app bug reporting to an Android app with optional screenshots, app logs, and OkHttp diagnostics.
