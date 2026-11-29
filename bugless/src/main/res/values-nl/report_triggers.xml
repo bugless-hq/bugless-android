@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Schud je telefoon om feedback te sturen</string>
+    <string name="bugless_trigger_off">Schakel uit om dit te deactiveren</string>
+    <string name="bugless_trigger_screenshot">Maak een schermafbeelding om feedback te sturen</string>
+</resources>

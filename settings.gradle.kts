@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "zerobugs-android"
-include(":zerobugs")
+rootProject.name = "bugless-android"
+include(":bugless")

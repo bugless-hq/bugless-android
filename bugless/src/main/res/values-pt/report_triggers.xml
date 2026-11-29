@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Agita o telemóvel para enviar comentários</string>
+    <string name="bugless_trigger_off">Desativa para impedir esta função</string>
+    <string name="bugless_trigger_screenshot">Faz uma captura de ecrã para enviar comentários</string>
+</resources>

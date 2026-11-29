@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">スマートフォンを振ってフィードバックを送信</string>
+    <string name="bugless_trigger_off">オフにすると無効になります</string>
+    <string name="bugless_trigger_screenshot">スクリーンショットを撮ってフィードバックを送信</string>
+</resources>

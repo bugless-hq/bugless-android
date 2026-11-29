@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Secouez votre téléphone pour envoyer un commentaire</string>
+    <string name="bugless_trigger_off">Désactivez cette option pour ne plus l’utiliser</string>
+    <string name="bugless_trigger_screenshot">Faites une capture d’écran pour envoyer un commentaire</string>
+</resources>

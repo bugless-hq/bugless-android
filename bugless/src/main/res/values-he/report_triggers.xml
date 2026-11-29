@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">נערו את הטלפון כדי לשלוח משוב</string>
+    <string name="bugless_trigger_off">כבו כדי להשבית</string>
+    <string name="bugless_trigger_screenshot">צלמו את המסך כדי לשלוח משוב</string>
+</resources>

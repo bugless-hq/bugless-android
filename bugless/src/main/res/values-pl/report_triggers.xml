@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Potrząśnij telefonem, aby przesłać opinię</string>
+    <string name="bugless_trigger_off">Wyłącz, aby dezaktywować</string>
+    <string name="bugless_trigger_screenshot">Zrób zrzut ekranu, aby przesłać opinię</string>
+</resources>

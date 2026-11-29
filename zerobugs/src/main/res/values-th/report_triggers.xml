@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">เขย่าโทรศัพท์เพื่อส่งความคิดเห็น</string>
-    <string name="zerobugs_trigger_off">ปิดเพื่อปิดใช้งาน</string>
-    <string name="zerobugs_trigger_screenshot">จับภาพหน้าจอเพื่อส่งความคิดเห็น</string>
-</resources>

@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">Scutură telefonul pentru a trimite feedback</string>
-    <string name="zerobugs_trigger_off">Dezactivează pentru a opri această funcție</string>
-    <string name="zerobugs_trigger_screenshot">Fă o captură de ecran pentru a trimite feedback</string>
-</resources>

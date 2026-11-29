@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Geri bildirim göndermek için telefonunuzu sallayın</string>
+    <string name="bugless_trigger_off">Devre dışı bırakmak için kapatın</string>
+    <string name="bugless_trigger_screenshot">Geri bildirim göndermek için ekran görüntüsü alın</string>
+</resources>

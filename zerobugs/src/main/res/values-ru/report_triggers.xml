@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">Встряхните телефон, чтобы отправить отзыв</string>
-    <string name="zerobugs_trigger_off">Выключите, чтобы отключить эту функцию</string>
-    <string name="zerobugs_trigger_screenshot">Сделайте снимок экрана, чтобы отправить отзыв</string>
-</resources>

@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">Струсіть телефон, щоб надіслати відгук</string>
-    <string name="zerobugs_trigger_off">Вимкніть, щоб деактивувати</string>
-    <string name="zerobugs_trigger_screenshot">Зробіть знімок екрана, щоб надіслати відгук</string>
-</resources>

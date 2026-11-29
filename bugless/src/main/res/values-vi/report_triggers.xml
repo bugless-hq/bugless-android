@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Lắc điện thoại để gửi phản hồi</string>
+    <string name="bugless_trigger_off">Tắt để vô hiệu hóa</string>
+    <string name="bugless_trigger_screenshot">Chụp ảnh màn hình để gửi phản hồi</string>
+</resources>

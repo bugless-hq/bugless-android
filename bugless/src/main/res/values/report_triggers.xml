@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">Shake your phone to send feedback</string>
+    <string name="bugless_trigger_off">Turn off to disable</string>
+    <string name="bugless_trigger_screenshot">Take a screenshot to send feedback</string>
+</resources>

@@ -9,30 +9,53 @@ The SDK supports Android API 21 and later. Its standalone build uses Android SDK
 Clone the versioned release beside your app's Gradle project.
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/bugless-hq/zerobugs-android.git
+git clone --branch v0.2.0 --depth 1 https://github.com/bugless-hq/bugless-android.git
 ```
 
 Add the SDK checkout to your app project's `settings.gradle.kts`. Adjust the relative path for your workspace.
 
 ```kotlin
-includeBuild("../zerobugs-android")
+includeBuild("../bugless-android")
 ```
 
 Add the SDK to the app module's `build.gradle.kts`.
 
 ```kotlin
 dependencies {
-    implementation("com.zerobugs:zerobugs:0.1.0")
+    implementation("com.bugless:bugless:0.2.0")
 }
 ```
 
-The included build supplies the version pinned by the Git tag and resolves the library's dependencies. Make Google Maven and Maven Central available in the host build, enable AndroidX with `android.useAndroidX=true`, and run the app's usual Gradle build. The source checkout is available on the [GitHub release](https://github.com/bugless-hq/zerobugs-android/releases/tag/v0.1.0).
+The included build supplies the version pinned by the Git tag and resolves the library's dependencies. Make Google Maven and Maven Central available in the host build, enable AndroidX with `android.useAndroidX=true`, and run the app's usual Gradle build. The source checkout is available on the [GitHub release](https://github.com/bugless-hq/bugless-android/releases/tag/v0.2.0).
+
+## Add the prebuilt Android library
+
+Download and extract `bugless-android-0.2.0-maven.zip` from the [GitHub release](https://github.com/bugless-hq/bugless-android/releases/tag/v0.2.0). It contains the AAR, sources, and dependency metadata. Add its extracted `maven` directory to the app project's repositories.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url = uri("../bugless-android-0.2.0-maven/maven")
+            content { includeGroup("com.bugless") }
+        }
+    }
+}
+```
+
+Use `implementation("com.bugless:bugless:0.2.0")` in the app module. Omit the source `includeBuild` when using the prebuilt library.
+
+## Upgrade from 0.1.0
+
+Replace the previous Gradle dependency and included checkout with one of the installation options above. Update Kotlin imports to `com.bugless` and any direct references to SDK resources to their `bugless_` names. Use the same token and report trigger configuration. Existing trigger preferences carry over for the same app installation.
 
 ## Configure and open the report form
 
 ```kotlin
-import com.zerobugs.BugReporter
-import com.zerobugs.LogLevel
+import com.bugless.BugReporter
+import com.bugless.LogLevel
 
 // In application startup.
 BugReporter.init(sdkToken = "<project SDK token>")
@@ -56,7 +79,7 @@ The SDK binds an open report form to the project session active when it opens. A
 During application startup on the main thread, pass the application and one trigger:
 
 ```kotlin
-import com.zerobugs.ReportTrigger
+import com.bugless.ReportTrigger
 
 BugReporter.init(application, "<project SDK token>", ReportTrigger.SHAKE)
 ```
@@ -68,7 +91,7 @@ The report selector includes a switch for a supported automatic trigger. Each mo
 ## Add optional diagnostics
 
 ```kotlin
-import com.zerobugs.NetworkLogger
+import com.bugless.NetworkLogger
 import okhttp3.OkHttpClient
 
 val client = OkHttpClient.Builder()

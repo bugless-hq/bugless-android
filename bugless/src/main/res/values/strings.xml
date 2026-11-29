@@ -1,0 +1,26 @@
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- The pre-existing report form uses English fallback strings. Trigger copy is translated separately. -->
+    <string name="bugless_choose_type">Send feedback about %1$s</string>
+    <string name="bugless_issue">Report an issue</string>
+    <string name="bugless_feature">Suggest a feature</string>
+    <string name="bugless_question">Ask a question</string>
+    <string name="bugless_close">Close</string>
+    <string name="bugless_send">Send</string>
+    <string name="bugless_email">Email address</string>
+    <string name="bugless_email_hint">Email address (optional)</string>
+    <string name="bugless_description">Description</string>
+    <string name="bugless_issue_hint">Briefly explain the issue or what is not working.</string>
+    <string name="bugless_feature_hint">Briefly describe a feature you would like to see in the app.</string>
+    <string name="bugless_question_hint">Ask your question here.</string>
+    <string name="bugless_screenshot">Screenshot preview</string>
+    <string name="bugless_add_screenshot">Add screenshot</string>
+    <string name="bugless_remove_screenshot">Remove screenshot</string>
+    <string name="bugless_screenshot_error">Could not open the screenshot. Choose another image.</string>
+    <string name="bugless_sending">Sending report…</string>
+    <string name="bugless_success">Report submitted</string>
+    <string name="bugless_success_note">Thanks for your report. We’ll stay in touch.</string>
+    <string name="bugless_understood">Understood</string>
+    <string name="bugless_error">Couldn’t send the report</string>
+    <string name="bugless_send_error">Could not submit the report.</string>
+    <string name="bugless_ok">OK</string>
+</resources>

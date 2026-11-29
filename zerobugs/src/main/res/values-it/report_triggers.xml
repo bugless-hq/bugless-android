@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">Scuoti il telefono per inviare un feedback</string>
-    <string name="zerobugs_trigger_off">Disattiva per non utilizzarlo</string>
-    <string name="zerobugs_trigger_screenshot">Fai uno screenshot per inviare un feedback</string>
-</resources>

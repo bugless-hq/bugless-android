@@ -1,0 +1,5 @@
+<resources>
+    <string name="bugless_trigger_shake">هزّ هاتفك لإرسال ملاحظاتك</string>
+    <string name="bugless_trigger_off">أوقفه لتعطيل هذه الميزة</string>
+    <string name="bugless_trigger_screenshot">التقط لقطة شاشة لإرسال ملاحظاتك</string>
+</resources>

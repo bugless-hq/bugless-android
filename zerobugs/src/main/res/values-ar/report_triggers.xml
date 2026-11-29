@@ -1,5 +1,0 @@
-<resources>
-    <string name="zerobugs_trigger_shake">هزّ هاتفك لإرسال ملاحظاتك</string>
-    <string name="zerobugs_trigger_off">أوقفه لتعطيل هذه الميزة</string>
-    <string name="zerobugs_trigger_screenshot">التقط لقطة شاشة لإرسال ملاحظاتك</string>
-</resources>
