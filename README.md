@@ -1,4 +1,4 @@
-# ZeroBugs Android SDK
+# Bugless Android SDK
 
 Add in-app bug reporting to an Android app with optional screenshots, app logs, and OkHttp diagnostics.
 

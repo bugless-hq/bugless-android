@@ -14,7 +14,7 @@ import java.io.IOException
 import java.io.OutputStream
 import java.util.UUID
 
-/** Configures ZeroBugs, retains diagnostics in memory, and presents or submits reports. */
+/** Configures Bugless, retains diagnostics in memory, and presents or submits reports. */
 object BugReporter {
     private val lock = Any()
     private val logs = ArrayDeque<LogEntry>()
@@ -128,7 +128,7 @@ object BugReporter {
             return Result.failure(ReportSubmissionException("The feedback project changed. Close this form and reopen it."))
         }
         val token = sdkToken ?: return Result.failure(
-            IllegalStateException("Configure ZeroBugs with a project SDK token before submitting.")
+            IllegalStateException("Configure Bugless with a project SDK token before submitting.")
         )
         Result.success(ReportDiagnostics(token, logs.toList(), networkLogs.toList(), userAttributes))
     }

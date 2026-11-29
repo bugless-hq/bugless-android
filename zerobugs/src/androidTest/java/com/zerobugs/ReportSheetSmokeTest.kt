@@ -45,7 +45,7 @@ class ReportSheetSmokeTest {
             email.performTextClearance()
             send.assertIsEnabled().performClick()
             compose.onNodeWithText("Couldn’t send the report").assertIsDisplayed()
-            compose.onNodeWithText("Configure ZeroBugs with a project SDK token before submitting.").assertIsDisplayed()
+            compose.onNodeWithText("Configure Bugless with a project SDK token before submitting.").assertIsDisplayed()
             compose.onNodeWithText("OK").performClick()
             compose.onNodeWithText("Synthetic report").assertIsDisplayed()
             compose.onNodeWithText("Add screenshot").performScrollTo().assertIsDisplayed()
