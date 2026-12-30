@@ -30,7 +30,7 @@ class ReportTransportTest {
 
     @Test
     fun anonymousReportUsesProjectKeyAndMultipartEvenWithoutScreenshot() {
-        server.enqueue(MockResponse().setResponseCode(201))
+        server.enqueue(MockResponse().setResponseCode(201).setBody("""{"reportId":"1"}"""))
         runBlocking {
             ReportTransport.submit(ReportFields.prepare(" Example ", " Steps ", " "), diagnostics, null, local)
         }
@@ -63,7 +63,7 @@ class ReportTransportTest {
 
     @Test
     fun addsTrimmedEmailAndPluralPngFileField() {
-        server.enqueue(MockResponse().setResponseCode(201))
+        server.enqueue(MockResponse().setResponseCode(201).setBody("""{"reportId":"1"}"""))
         val png = Base64.getDecoder().decode(
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAACklEQVR4nGMAAQAABQABDQottAAAAABJRU5ErkJggg=="
         )
@@ -104,7 +104,7 @@ class ReportTransportTest {
     @Test
     fun sendsTheSelectedReportCategory() {
         for (type in ReportType.entries) {
-            server.enqueue(MockResponse().setResponseCode(201))
+            server.enqueue(MockResponse().setResponseCode(201).setBody("""{"reportId":"1"}"""))
             runBlocking {
                 ReportTransport.submit(ReportFields.prepare("", "Steps", null, type), diagnostics, null, local)
             }
@@ -112,6 +112,80 @@ class ReportTransportTest {
             val typePart = body.substringAfter("name=\"report_type\"").substringBefore("\r\n--")
             assertEquals(type.wireValue, typePart.substringAfter("\r\n\r\n"))
         }
+    }
+
+    @Test
+    fun anExpiredRetryNeverSilentlyStartsAnotherReport() {
+        var elapsed = 0L
+        val draft = ReportDraft { elapsed }
+        val fields = ReportFields("Steps", null)
+        val first = draft.request(fields, diagnostics, null)
+        elapsed = TimeUnit.DAYS.toNanos(7) - 1
+        assertSame(first, draft.request(fields, diagnostics, null))
+        elapsed++
+        assertThrows(ReportSubmissionException::class.java) { draft.request(fields, diagnostics, null) }
+        assertNotEquals(first.header("Idempotency-Key"),
+            draft.request(fields.copy(description = "Edited"), diagnostics, null).header("Idempotency-Key"))
+    }
+
+    @Test
+    fun successRequiresACanonicalProjectReportNumber() {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"reportId":"42"}"""))
+        assertThrows(ReportSubmissionException::class.java) {
+            runBlocking { ReportTransport.submit(ReportFields("Steps", null), diagnostics, null, local) }
+        }
+        for (invalid in listOf(
+            "{}", "", "not json", "[]", """{"reportId":null}""", """{"reportId":1}""",
+            """{"reportId":"0"}""", """{"reportId":"01"}""", """{"reportId":"-1"}""",
+            """{"reportId":" 1"}""", """{"reportId":"+1"}""", """{"reportId":"1.0"}""",
+            """{"reportId":"9223372036854775808"}""", """{"reportId":"1"} trailing""",
+            """{"reportId":"private response details"}"""
+        )) {
+            server.enqueue(MockResponse().setResponseCode(201).setBody(invalid))
+            val error = assertThrows(ReportSubmissionException::class.java) {
+                runBlocking { ReportTransport.submit(ReportFields("Steps", null), diagnostics, null, local) }
+            }
+            assertEquals(201, error.statusCode)
+            assertFalse(error.message.orEmpty().contains("private"))
+        }
+        server.enqueue(MockResponse().setResponseCode(201)
+            .setBody("""{"reportId":"9223372036854775807","other":true}"""))
+        runBlocking { ReportTransport.submit(ReportFields("Steps", null), diagnostics, null, local) }
+    }
+
+    @Test
+    fun ambiguousResponsePreservesBytesAndKeyUntilReceipt() {
+        val draft = ReportDraft()
+        val fields = ReportFields("Steps", null)
+        val image = byteArrayOf(1, 2, 3)
+        server.enqueue(MockResponse().setResponseCode(201).setBody("{}"))
+        assertThrows(ReportSubmissionException::class.java) {
+            runBlocking { ReportTransport.submit(fields, diagnostics, image, local, draft) }
+        }
+        val original = server.takeRequest()
+        val key = checkNotNull(original.getHeader("Idempotency-Key"))
+        assertEquals(key, java.util.UUID.fromString(key).toString())
+        server.enqueue(MockResponse().setResponseCode(201).setBody("""{"reportId":"42"}"""))
+        runBlocking {
+            ReportTransport.submit(fields, diagnostics.copy(logs = emptyList()), image.copyOf(), local, draft)
+        }
+        val retry = server.takeRequest()
+        assertEquals(key, retry.getHeader("Idempotency-Key"))
+        assertEquals(original.body.readByteString(), retry.body.readByteString())
+        assertNotEquals(key, draft.request(fields, diagnostics, image).header("Idempotency-Key"))
+    }
+
+    @Test
+    fun changesToContentOrProjectNeverReuseAnUpload() {
+        val draft = ReportDraft()
+        val fields = ReportFields("Steps", null)
+        val image = byteArrayOf(1)
+        val first = draft.request(fields, diagnostics, image)
+        image[0] = 2
+        val replacement = draft.request(fields, diagnostics, image)
+        val edited = draft.request(fields.copy(email = "a@example.test"), diagnostics, image)
+        val other = draft.request(fields.copy(email = "a@example.test"), diagnostics.copy(sdkToken = "other"), image)
+        assertEquals(4, listOf(first, replacement, edited, other).map { it.header("Idempotency-Key") }.toSet().size)
     }
 
     @Test

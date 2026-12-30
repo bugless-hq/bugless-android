@@ -11,6 +11,9 @@ import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import org.json.JSONArray
 import org.json.JSONObject
+import org.json.JSONException
+import org.json.JSONTokener
+import java.util.UUID
 import java.io.IOException
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -65,6 +68,41 @@ internal data class ReportDiagnostics(
     val userAttributes: UserAttributes
 )
 
+// Owned by a single open sheet. A retry keeps the original boundary, logs and screenshot.
+internal class ReportDraft(private val now: () -> Long = System::nanoTime) {
+    private var started = 0L
+    private var fields: ReportFields? = null
+    private var image: ByteArray? = null
+    private var pending: Request? = null
+
+    fun request(report: ReportFields, diagnostics: ReportDiagnostics, screenshot: ByteArray?): Request {
+        pending?.let {
+            if (report == fields && image.contentEquals(screenshot) &&
+                it.header("X-ZeroBugs-Project-Key") == diagnostics.sdkToken) {
+                if (now() - started >= TimeUnit.DAYS.toNanos(7)) {
+                    throw ReportSubmissionException(
+                        "The retry window closed. Check for the original report before starting another."
+                    )
+                }
+                return it
+            }
+        }
+        val snapshot = screenshot?.copyOf()
+        val request = ReportTransport.makeRequest(report, diagnostics, snapshot)
+        started = now()
+        pending = request
+        image = snapshot
+        fields = report
+        return request
+    }
+
+    fun clear() {
+        pending = null
+        fields = null
+        image = null
+    }
+}
+
 internal object ReportTransport {
     private const val ENDPOINT = "https://zerobugs-api-production.up.railway.app/api/reports"
 
@@ -79,9 +117,10 @@ internal object ReportTransport {
         report: ReportFields,
         diagnostics: ReportDiagnostics,
         screenshot: ByteArray?,
-        calls: Call.Factory = client
+        calls: Call.Factory = client,
+        draft: ReportDraft = ReportDraft()
     ) {
-        val call = calls.newCall(makeRequest(report, diagnostics, screenshot))
+        val call = calls.newCall(draft.request(report, diagnostics, screenshot))
         suspendCancellableCoroutine<Unit> { continuation ->
             continuation.invokeOnCancellation { call.cancel() }
             call.enqueue(object : Callback {
@@ -91,15 +130,36 @@ internal object ReportTransport {
 
                 override fun onResponse(call: Call, response: Response) {
                     val outcome = runCatching {
-                        response.use { if (!it.isSuccessful) throw it.submissionFailure() }
+                        response.use {
+                            if (!it.isSuccessful) throw it.submissionFailure()
+                            if (it.code != 201 || !it.hasReceipt()) throw ReportSubmissionException(
+                                "Bugless could not confirm delivery. Retry this report.", it.code
+                            )
+                        }
                     }
                     continuation.resumeWith(outcome)
                 }
             })
         }
+        draft.clear()
     }
 
-    private fun makeRequest(report: ReportFields, diagnostics: ReportDiagnostics, screenshot: ByteArray?): Request {
+    private fun Response.hasReceipt(): Boolean {
+        val limit = 16_384L
+        val receipt = peekBody(limit + 1)
+        if (receipt.contentLength() > limit) return false
+        return try {
+            val json = JSONTokener(receipt.string())
+            val obj = json.nextValue() as? JSONObject ?: return false
+            val id = obj.opt("reportId") as? String ?: return false
+            val number = id.toLongOrNull() ?: return false
+            number > 0 && number.toString() == id && json.nextClean() == '\u0000'
+        } catch (_: JSONException) {
+            false
+        }
+    }
+
+    internal fun makeRequest(report: ReportFields, diagnostics: ReportDiagnostics, screenshot: ByteArray?): Request {
         val form = MultipartBody.Builder()
             .setType(MultipartBody.FORM)
             .addFormDataPart("description", report.description)
@@ -121,6 +181,7 @@ internal object ReportTransport {
         return Request.Builder()
             .url(ENDPOINT)
             .header("X-ZeroBugs-Project-Key", diagnostics.sdkToken)
+            .header("Idempotency-Key", UUID.randomUUID().toString())
             .post(form.build())
             .build()
     }
