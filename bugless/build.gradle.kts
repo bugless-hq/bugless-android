@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.bugless"
-version = "0.2.0"
+version = "0.2.1"
 
 android {
     namespace = "com.bugless"
@@ -72,6 +72,18 @@ publishing {
                 name.set("Bugless Android SDK")
                 description.set("In-app bug reporting for Android.")
                 url.set("https://github.com/bugless-hq/bugless-android")
+                developers {
+                    developer {
+                        id.set("bugless-hq")
+                        name.set("Bugless contributors")
+                        url.set("https://github.com/bugless-hq")
+                    }
+                }
+                scm {
+                    connection.set("scm:git:https://github.com/bugless-hq/bugless-android.git")
+                    developerConnection.set("scm:git:ssh://git@github.com/bugless-hq/bugless-android.git")
+                    url.set("https://github.com/bugless-hq/bugless-android")
+                }
                 licenses {
                     license {
                         name.set("MIT License")

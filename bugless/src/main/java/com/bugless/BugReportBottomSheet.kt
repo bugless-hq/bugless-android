@@ -107,6 +107,7 @@ internal fun ReportSheet(
     var submitted by rememberSaveable { mutableStateOf(false) }
     var submitting by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
+    val draft = remember(openingGeneration) { ReportDraft() }
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val screenshotError = stringResource(R.string.bugless_screenshot_error)
@@ -202,7 +203,7 @@ internal fun ReportSheet(
                                 try {
                                     val reporterEmail = email.trim().takeIf { it.isNotEmpty() }
                                     val result = BugReporter.uploadForGeneration(
-                                        "", description, reporterEmail, screenshot, openingGeneration, selected
+                                        "", description, reporterEmail, screenshot, openingGeneration, selected, draft
                                     )
                                     if (result.isSuccess) {
                                         submitted = true

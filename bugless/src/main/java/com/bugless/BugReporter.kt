@@ -91,7 +91,7 @@ object BugReporter {
     /** Returns a snapshot of sanitized custom reporter attributes. */
     fun getUserAttributes(): UserAttributes = synchronized(lock) { userAttributes.toMap() }
 
-    /** Submits a description with an optional title, reporter email, and PNG-encoded screenshot. */
+    /** Submits a new report with an optional title, email, and PNG screenshot. Success requires a valid report receipt. */
     suspend fun uploadBugReport(
         title: String,
         description: String,
@@ -105,19 +105,20 @@ object BugReporter {
         email: String?,
         screenshot: Bitmap?,
         expectedGeneration: String?,
-        type: ReportType = ReportType.BUG
+        type: ReportType = ReportType.BUG,
+        draft: ReportDraft = ReportDraft()
     ): Result<Unit> {
         val snapshot = reportDiagnostics(expectedGeneration).getOrElse { return Result.failure(it) }
         return try {
             withContext(Dispatchers.IO) {
                 val report = ReportFields.prepare(title, description, email, type)
-                ReportTransport.submit(report, snapshot, screenshot?.toPng())
+                ReportTransport.submit(report, snapshot, screenshot?.toPng(), draft = draft)
             }
             Result.success(Unit)
         } catch (error: CancellationException) {
             throw error
         } catch (error: IOException) {
-            Result.failure(ReportSubmissionException("Could not reach 0bugs. Check your connection and retry."))
+            Result.failure(ReportSubmissionException("Could not reach Bugless. Check your connection and retry."))
         } catch (error: ReportSubmissionException) {
             Result.failure(error)
         }

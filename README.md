@@ -9,6 +9,12 @@
 
 Add in-app bug reporting to an Android app with optional screenshots, app logs, and OkHttp diagnostics.
 
+## Receipt handling in the 0.2.1 candidate
+
+Success requires a valid report number from Bugless. After a lost or unreadable response, tap Send again on the same open sheet. An unchanged submission reuses its original request ID, diagnostics and screenshot. Editing the submitted fields or replacing the image starts a new upload. Closing or recreating the sheet discards the pending request. Each direct call to `uploadBugReport` starts a new upload.
+
+The instructions below refer to the published v0.2.0 release. To test this candidate locally, include this checkout and request `com.bugless:bugless:0.2.1`.
+
 ## Add the SDK from source
 
 The SDK supports Android API 21 and later. Its standalone build uses Android SDK 34, Android Build Tools 35.0.0, AGP 8.9.2, and the included Gradle 8.11.1 wrapper. Use JDK 17 or a compatible Gradle runtime. [AGP compatibility](https://developer.android.com/build/releases/agp-8-9-0-release-notes)
