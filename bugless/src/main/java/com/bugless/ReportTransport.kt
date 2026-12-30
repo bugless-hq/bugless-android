@@ -69,7 +69,8 @@ internal data class ReportDiagnostics(
 )
 
 // Owned by a single open sheet. A retry keeps the original boundary, logs and screenshot.
-internal class ReportDraft {
+internal class ReportDraft(private val now: () -> Long = System::nanoTime) {
+    private var started = 0L
     private var fields: ReportFields? = null
     private var image: ByteArray? = null
     private var pending: Request? = null
@@ -77,10 +78,18 @@ internal class ReportDraft {
     fun request(report: ReportFields, diagnostics: ReportDiagnostics, screenshot: ByteArray?): Request {
         pending?.let {
             if (report == fields && image.contentEquals(screenshot) &&
-                it.header("X-ZeroBugs-Project-Key") == diagnostics.sdkToken) return it
+                it.header("X-ZeroBugs-Project-Key") == diagnostics.sdkToken) {
+                if (now() - started >= TimeUnit.DAYS.toNanos(7)) {
+                    throw ReportSubmissionException(
+                        "The retry window closed. Check for the original report before starting another."
+                    )
+                }
+                return it
+            }
         }
         val snapshot = screenshot?.copyOf()
         val request = ReportTransport.makeRequest(report, diagnostics, snapshot)
+        started = now()
         pending = request
         image = snapshot
         fields = report
@@ -123,7 +132,7 @@ internal object ReportTransport {
                     val outcome = runCatching {
                         response.use {
                             if (!it.isSuccessful) throw it.submissionFailure()
-                            if (!it.hasReceipt()) throw ReportSubmissionException(
+                            if (it.code != 201 || !it.hasReceipt()) throw ReportSubmissionException(
                                 "Bugless could not confirm delivery. Retry this report.", it.code
                             )
                         }

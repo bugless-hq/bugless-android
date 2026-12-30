@@ -11,7 +11,7 @@ Add in-app bug reporting to an Android app with optional screenshots, app logs, 
 
 ## Receipt handling in the 0.2.1 candidate
 
-Success requires a valid report number from Bugless. After a lost or unreadable response, tap Send again on the same open sheet. An unchanged submission reuses its original request ID, diagnostics and screenshot. Editing the submitted fields or replacing the image starts a new upload. Closing or recreating the sheet discards the pending request. Each direct call to `uploadBugReport` starts a new upload.
+Success requires HTTP 201 and a valid report number from Bugless. After a lost or unreadable response, tap Send again on the same open sheet. An unchanged submission reuses its original request ID, diagnostics and screenshot. Editing the submitted fields or replacing the image starts a new upload. After seven days, check for the original report before sending a new one. Closing or recreating the sheet discards the pending request. Each direct call to `uploadBugReport` starts a new upload.
 
 The instructions below refer to the published v0.2.0 release. To test this candidate locally, include this checkout and request `com.bugless:bugless:0.2.1`.
 

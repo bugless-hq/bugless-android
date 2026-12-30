@@ -115,7 +115,25 @@ class ReportTransportTest {
     }
 
     @Test
+    fun anExpiredRetryNeverSilentlyStartsAnotherReport() {
+        var elapsed = 0L
+        val draft = ReportDraft { elapsed }
+        val fields = ReportFields("Steps", null)
+        val first = draft.request(fields, diagnostics, null)
+        elapsed = TimeUnit.DAYS.toNanos(7) - 1
+        assertSame(first, draft.request(fields, diagnostics, null))
+        elapsed++
+        assertThrows(ReportSubmissionException::class.java) { draft.request(fields, diagnostics, null) }
+        assertNotEquals(first.header("Idempotency-Key"),
+            draft.request(fields.copy(description = "Edited"), diagnostics, null).header("Idempotency-Key"))
+    }
+
+    @Test
     fun successRequiresACanonicalProjectReportNumber() {
+        server.enqueue(MockResponse().setResponseCode(200).setBody("""{"reportId":"42"}"""))
+        assertThrows(ReportSubmissionException::class.java) {
+            runBlocking { ReportTransport.submit(ReportFields("Steps", null), diagnostics, null, local) }
+        }
         for (invalid in listOf(
             "{}", "", "not json", "[]", """{"reportId":null}""", """{"reportId":1}""",
             """{"reportId":"0"}""", """{"reportId":"01"}""", """{"reportId":"-1"}""",
